@@ -6,3 +6,11 @@
 --
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
+
+-- <C-n> to exit terminal mode
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "snacks_terminal",
+  callback = function(args)
+    vim.keymap.set("t", "<C-n>", "<C-\\><C-n>", { buffer = args.buf, desc = "Exit terminal mode" })
+  end,
+})
