@@ -1,4 +1,112 @@
-# 💤 LazyVim
+# Configuration Neovim avec `vim.pack`
 
-A starter template for [LazyVim](https://github.com/LazyVim/LazyVim).
-Refer to the [documentation](https://lazyvim.github.io/installation) to get started.
+Cette configuration demande Neovim 0.12 ou plus récent. L’ancienne
+configuration LazyVim reste intacte dans `lazy-old/` pendant la migration.
+
+Le thème est `tokyonight-moon`, le style par défaut de LazyVim. Treesitter
+assure la coloration syntaxique structurée pour les langages configurés dans
+`lua/config/plugins.lua`.
+
+## Premier démarrage
+
+Lancer `nvim`. `vim.pack` propose d’installer les plugins au premier démarrage.
+Accepter, puis redémarrer Neovim. Le fichier `nvim-pack-lock.json` créé ensuite
+doit être conservé avec la configuration : il fixe les révisions des plugins.
+
+Pour mettre les plugins à jour :
+
+```vim
+:lua vim.pack.update()
+```
+
+Examiner les changements, puis `:write` pour confirmer ou `:quit` pour annuler.
+Après une mise à jour de Treesitter, mettre aussi les parseurs à jour avec
+`:TSUpdate`.
+
+## Navigation
+
+| Raccourci | Action |
+|---|---|
+| `<Espace>ff` | rechercher un fichier |
+| `<Espace>fg` | rechercher du texte avec ripgrep |
+| `<Espace>fw` | rechercher le mot sous le curseur |
+| `<Espace>fb` | choisir un buffer ouvert |
+| `<Espace>fr` | ouvrir un fichier récent |
+| `<Espace>e` | afficher/masquer l’explorateur à gauche |
+| `-` | ouvrir le dossier courant avec Oil |
+| `<C-s>` | mode normal, formatage, sauvegarde et lint |
+| `<Espace>cd` | afficher l’erreur sous le curseur |
+| `H` / `L` | buffer précédent / suivant |
+| `<C-h/j/k/l>` | se déplacer entre les fenêtres |
+| `<Espace>ss` | symboles du fichier courant |
+| `<Espace>sr` | recherche de texte avec ripgrep |
+| `:` | palette de commandes centrée avec suggestions |
+| `]h` / `[h` | changement Git suivant / précédent |
+| `<Espace>ghp` | aperçu du changement Git courant |
+| `<Espace>ghs` | placer le changement courant dans le stage |
+| `<Espace>ghr` | annuler le changement courant |
+| `<Espace>ghb` | auteur et commit de la ligne courante |
+| `<Espace>cp` | ouvrir/fermer l’aperçu Markdown dans le navigateur |
+
+Le curseur est animé par `smear-cursor.nvim`. La commande
+`:SmearCursorToggle` permet d’activer ou désactiver temporairement l’effet.
+Le défilement de la fenêtre est également animé par Snacks, notamment avec
+`<C-f>`, `<C-b>`, `<C-d>`, `<C-u>` et la molette.
+
+Dans Telescope : `<C-n>` / `<C-p>` se déplacent, `<Entrée>` ouvre, `<Esc>`
+ferme. Dans l’explorateur, `<Entrée>` ou `l` ouvre un fichier ou un dossier et
+`h` remonte d’un niveau. Dans Oil, modifier les lignes puis écrire avec `:write` applique les
+créations, déplacements ou suppressions de fichiers.
+
+## Langages et LSP
+
+Deux éléments sont distincts :
+
+1. `nvim-lspconfig` fournit à Neovim la configuration connue d’un serveur ;
+2. le serveur lui-même doit être installé sur le système et présent dans
+   `$PATH`.
+
+`clangd` et `rust-analyzer`, détectés sur cette machine, sont activés dans
+`lua/config/lsp.lua`. Pour ajouter Python, par exemple :
+
+1. installer `pyright` afin que `pyright-langserver` soit dans `$PATH` ;
+2. décommenter `"pyright"` dans la table `servers` ;
+3. redémarrer Neovim et ouvrir un fichier Python ;
+4. exécuter `:checkhealth vim.lsp`, puis `:LspInfo` si nécessaire.
+
+Les raccourcis LSP principaux sont `gd` (définition), `gr` (références), `K`
+(documentation), `<Espace>rn` (renommer), `<Espace>ca` (action) et
+`<Espace>cf` (formater). La complétion native s’affiche automatiquement ;
+utiliser `<C-n>` / `<C-p>` puis `<C-y>` pour accepter une proposition.
+
+### Vue et Nuxt
+
+Sous Arch Linux, installer les deux serveurs officiels :
+
+```sh
+sudo pacman -S typescript-language-server vue-language-server
+```
+
+Après redémarrage, `ts_ls` et `vue_ls` sont activés automatiquement. Dans un
+fichier `.vue`, `:LspInfo` doit afficher les deux clients. Pour Nuxt, exécuter
+la préparation du projet après l’installation de ses dépendances afin de
+générer `.nuxt/tsconfig.json` : `npx nuxt prepare`.
+
+## Lint à la sauvegarde
+
+`<C-s>` quitte le mode insertion, formate avec le LSP puis sauvegarde le
+fichier. L’événement `BufWritePost` lance ensuite
+`nvim-lint`. Les linters présents sur cette machine sont configurés dans
+`lua/config/lint.lua` : `clang-tidy` pour C/C++ et `cargo clippy` pour Rust.
+Le raccourci `<Espace>cl` permet aussi de relancer manuellement le lint.
+Fidget affiche en bas à droite le linter en cours, sa fin et le nombre de
+diagnostics. Il montre également la progression LSP, notamment l’indexation et
+les vérifications effectuées par `rust-analyzer`.
+
+Blink propose automatiquement les éléments LSP, les mots des buffers, les
+chemins et les snippets pendant la saisie. `<C-Espace>` force son ouverture,
+`<C-n>` / `<C-p>` sélectionnent une entrée et `<Entrée>` ou `<C-y>` l’accepte. `<C-k>` montre
+la signature d’une fonction. `<Espace>cd` ouvre le détail du diagnostic sous le curseur.
+En Rust, `module::` propose les éléments publics du module. Le fichier doit
+être dans un projet contenant un `Cargo.toml`, et les fonctions d’un module
+personnel doivent être déclarées avec `pub` pour être visibles depuis ailleurs.
