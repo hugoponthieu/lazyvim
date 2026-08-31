@@ -100,9 +100,8 @@ fichier. L’événement `BufWritePost` lance ensuite
 `nvim-lint`. Les linters présents sur cette machine sont configurés dans
 `lua/config/lint.lua` : `clang-tidy` pour C/C++ et `cargo clippy` pour Rust.
 Le raccourci `<Espace>cl` permet aussi de relancer manuellement le lint.
-Fidget affiche en bas à droite le linter en cours, sa fin et le nombre de
-diagnostics. Il montre également la progression LSP, notamment l’indexation et
-les vérifications effectuées par `rust-analyzer`.
+Fidget montre la progression LSP, notamment l’indexation et les vérifications
+effectuées par `rust-analyzer`.
 
 Blink propose automatiquement les éléments LSP, les mots des buffers, les
 chemins et les snippets pendant la saisie. `<C-Espace>` force son ouverture,

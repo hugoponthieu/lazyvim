@@ -18,36 +18,8 @@ lint.linters_by_ft = {
 }
 
 local function run_lint()
-  local bufnr = vim.api.nvim_get_current_buf()
-
   lint.try_lint(nil, {
     ignore_errors = true,
-    wrap_linter = function(linter)
-      local key = string.format("lint:%d:%s", bufnr, linter.name)
-      require("fidget").notify("Analyse en cours…", vim.log.levels.INFO, {
-        key = key,
-        annote = linter.name,
-      })
-
-      local parser = linter.parser
-      if type(parser) == "function" then
-        parser = require("lint.parser").accumulate_chunks(parser)
-      end
-
-      local on_done = parser.on_done
-      parser.on_done = function(publish, parsed_bufnr, cwd)
-        on_done(function(diagnostics)
-          publish(diagnostics)
-          require("fidget").notify(
-            string.format("Analyse terminée — %d diagnostic(s)", #diagnostics),
-            vim.log.levels.INFO,
-            { key = key, annote = linter.name }
-          )
-        end, parsed_bufnr, cwd)
-      end
-      linter.parser = parser
-      return linter
-    end,
   })
 end
 

@@ -275,8 +275,7 @@ require("snacks").setup({
   },
 })
 
--- Progression LSP (indexation et compilation rust-analyzer, etc.) et
--- notifications utilisées par la configuration des linters.
+-- Progression LSP (indexation et compilation rust-analyzer, etc.).
 require("fidget").setup({
   progress = {
     display = {
