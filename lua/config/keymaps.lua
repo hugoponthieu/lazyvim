@@ -35,6 +35,9 @@ map("n", "<leader>sr", builtin.live_grep, { desc = "Recherche ripgrep" })
 -- Buffers affichés dans la barre supérieure.
 map("n", "H", "<cmd>bprevious<cr>", { desc = "Buffer précédent" })
 map("n", "L", "<cmd>bnext<cr>", { desc = "Buffer suivant" })
+map("n", "<leader>bd", function()
+  Snacks.bufdelete()
+end, { desc = "Fermer le buffer" })
 
 -- Déplacement entre les fenêtres, y compris l'explorateur latéral.
 map("n", "<C-h>", "<C-w>h", { desc = "Fenêtre gauche" })

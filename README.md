@@ -37,6 +37,7 @@ Après une mise à jour de Treesitter, mettre aussi les parseurs à jour avec
 | `<C-s>` | mode normal, formatage, sauvegarde et lint |
 | `<Espace>cd` | afficher l’erreur sous le curseur |
 | `H` / `L` | buffer précédent / suivant |
+| `<Espace>bd` | fermer le buffer courant |
 | `<C-h/j/k/l>` | se déplacer entre les fenêtres |
 | `<Espace>ss` | symboles du fichier courant |
 | `<Espace>sr` | recherche de texte avec ripgrep |
