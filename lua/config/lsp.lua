@@ -1,12 +1,13 @@
--- nvim-lspconfig fournit les descriptions des serveurs. Les exécutables des
--- serveurs doivent être installés séparément et présents dans $PATH.
+-- nvim-lspconfig fournit les descriptions des serveurs. Mason installe leurs
+-- exécutables au premier démarrage et les ajoute au PATH de Neovim.
 local servers = {
-  "clangd",        -- C / C++ : installé sur cette machine
-  "rust_analyzer", -- Rust : installé sur cette machine
+  "clangd",        -- C / C++
+  "rust_analyzer", -- Rust
   "ts_ls",         -- typescript-language-server
   "lua_ls",        -- lua-language-server
   "jsonls",        -- vscode-json-language-server
   "taplo",         -- TOML
+  "vue_ls",        -- Vue 3 / Nuxt 3
 
   -- Décommenter une ligne après avoir installé le serveur correspondant :
   -- "pyright",                -- pyright-langserver
@@ -19,7 +20,8 @@ local servers = {
 
 -- Vue 3 / Nuxt 3 utilisent le mode hybride : vue_ls pour template/CSS et
 -- ts_ls pour JavaScript/TypeScript, y compris dans les fichiers .vue.
-local vue_language_server_path = "/usr/lib/node_modules/@vue/language-server"
+local vue_language_server_path = vim.fn.stdpath("data")
+  .. "/mason/packages/vue-language-server/node_modules/@vue/language-server"
 
 vim.lsp.config("ts_ls", {
   filetypes = {
@@ -40,10 +42,6 @@ vim.lsp.config("ts_ls", {
     },
   },
 })
-
-if vim.fn.executable("vue-language-server") == 1 then
-  table.insert(servers, "vue_ls")
-end
 
 -- Blink annonce à tous les serveurs LSP les fonctions de complétion prises en
 -- charge (snippets, documentation, imports automatiques, etc.).

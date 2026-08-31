@@ -27,11 +27,29 @@ vim.pack.add({
   { src = "https://github.com/nvim-telescope/telescope.nvim" },
   { src = "https://github.com/folke/snacks.nvim" },
   { src = "https://github.com/stevearc/oil.nvim" },
+  { src = "https://github.com/mason-org/mason.nvim" },
+  { src = "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim" },
   { src = "https://github.com/neovim/nvim-lspconfig" },
   { src = "https://github.com/mfussenegger/nvim-lint" },
   { src = "https://github.com/j-hui/fidget.nvim", version = vim.version.range("*") },
   { src = "https://github.com/iamcco/markdown-preview.nvim", version = vim.version.range("*") },
   { src = "https://github.com/sphamba/smear-cursor.nvim" },
+})
+
+-- Mason installe les outils manquants et ajoute ses exécutables au PATH de
+-- Neovim. Cette liste est commune à Linux et macOS.
+require("mason").setup()
+require("mason-tool-installer").setup({
+  ensure_installed = {
+    "clangd",
+    "rust-analyzer",
+    "typescript-language-server",
+    "lua-language-server",
+    "json-lsp",
+    "taplo",
+    "vue-language-server",
+  },
+  run_on_start = true,
 })
 
 vim.g.mkdp_auto_start = 0
