@@ -215,6 +215,9 @@ require("gitsigns").setup({
     map("n", "<leader>ghb", function()
       gs.blame_line({ full = true })
     end, "Auteur de la ligne Git")
+    map("n", "<leader>gb", function()
+      gs.blame_line({ full = true })
+    end, "Blame de la ligne Git")
 
     map("v", "<leader>ghs", function()
       gs.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
