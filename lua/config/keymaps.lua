@@ -61,3 +61,7 @@ map("n", "<leader>cd", function()
 end, { desc = "Diagnostic sous le curseur" })
 
 map("n", "<leader>cp", "<Plug>MarkdownPreviewToggle", { desc = "Aperçu Markdown dans le navigateur" })
+
+-- Diagnostics de tous les fichiers connus ou du fichier courant.
+map("n", "<leader>xx", builtin.diagnostics, { desc = "Diagnostics (Telescope)" })
+map("n", "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", { desc = "Diagnostics du fichier (Trouble)" })

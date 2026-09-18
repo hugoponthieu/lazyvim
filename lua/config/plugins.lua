@@ -25,13 +25,13 @@ vim.pack.add({
   { src = "https://github.com/MunifTanjim/nui.nvim" },
   { src = "https://github.com/folke/noice.nvim", version = vim.version.range("*") },
   { src = "https://github.com/nvim-telescope/telescope.nvim" },
+  { src = "https://github.com/folke/trouble.nvim", version = vim.version.range("*") },
   { src = "https://github.com/folke/snacks.nvim" },
   { src = "https://github.com/stevearc/oil.nvim" },
   { src = "https://github.com/mason-org/mason.nvim" },
   { src = "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim" },
   { src = "https://github.com/neovim/nvim-lspconfig" },
   { src = "https://github.com/mfussenegger/nvim-lint" },
-  { src = "https://github.com/j-hui/fidget.nvim", version = vim.version.range("*") },
   { src = "https://github.com/iamcco/markdown-preview.nvim", version = vim.version.range("*") },
   { src = "https://github.com/sphamba/smear-cursor.nvim" },
 })
@@ -183,6 +183,10 @@ cmp.setup({
 })
 
 require("noice").setup({
+  -- Noice centralise la progression LSP et les notifications.
+  lsp = {
+    progress = { enabled = true },
+  },
   cmdline = {
     enabled = true,
     view = "cmdline_popup",
@@ -247,6 +251,9 @@ require("telescope").setup({
   },
 })
 
+-- Panneau des diagnostics, comme dans LazyVim.
+require("trouble").setup({})
+
 require("snacks").setup({
   explorer = { enabled = true },
   scroll = {
@@ -275,20 +282,6 @@ require("snacks").setup({
         },
       },
     },
-  },
-})
-
--- Progression LSP (indexation et compilation rust-analyzer, etc.).
-require("fidget").setup({
-  progress = {
-    display = {
-      done_ttl = 3,
-      progress_icon = { "dots" },
-    },
-  },
-  notification = {
-    override_vim_notify = false,
-    window = { winblend = 0, border = "rounded" },
   },
 })
 

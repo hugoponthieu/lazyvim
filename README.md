@@ -36,6 +36,8 @@ Après une mise à jour de Treesitter, mettre aussi les parseurs à jour avec
 | `-` | ouvrir le dossier courant avec Oil |
 | `<C-s>` | mode normal, formatage, sauvegarde et lint |
 | `<Espace>cd` | afficher l’erreur sous le curseur |
+| `<Espace>xx` | afficher/masquer tous les diagnostics connus dans Trouble |
+| `<Espace>xX` | afficher/masquer les diagnostics du fichier courant dans Trouble |
 | `H` / `L` | buffer précédent / suivant |
 | `<Espace>bd` | fermer le buffer courant |
 | `<C-h/j/k/l>` | se déplacer entre les fenêtres |
@@ -49,6 +51,12 @@ Après une mise à jour de Treesitter, mettre aussi les parseurs à jour avec
 | `<Espace>ghb` | auteur et commit de la ligne courante |
 | `<Espace>cp` | ouvrir/fermer l’aperçu Markdown dans le navigateur |
 
+Les raccourcis `<Espace>` s’utilisent en mode normal : appuyer sur `<Esc>`,
+puis sur les touches successivement. Par exemple, `<Espace>bd` correspond à
+`Espace`, puis `b`, puis `d`, avec au maximum une seconde entre les touches.
+Si le buffer contient des modifications non sauvegardées, une confirmation
+permet de sauvegarder, abandonner les modifications ou annuler la fermeture.
+
 Le curseur est animé par `smear-cursor.nvim`. La commande
 `:SmearCursorToggle` permet d’activer ou désactiver temporairement l’effet.
 Le défilement de la fenêtre est également animé par Snacks, notamment avec
@@ -58,6 +66,17 @@ Dans Telescope : `<C-n>` / `<C-p>` se déplacent, `<Entrée>` ouvre, `<Esc>`
 ferme. Dans l’explorateur, `<Entrée>` ou `l` ouvre un fichier ou un dossier et
 `h` remonte d’un niveau. Dans Oil, modifier les lignes puis écrire avec `:write` applique les
 créations, déplacements ou suppressions de fichiers.
+
+## Panneau des diagnostics
+
+Trouble regroupe les erreurs et avertissements par fichier et actualise la
+liste automatiquement. `<Espace>xx` ouvre ou ferme la vue globale ;
+`<Espace>xX` limite la vue au fichier courant. Utiliser `<C-j>` pour rejoindre
+le panneau inférieur, `<Entrée>` pour accéder au diagnostic et `q` pour fermer.
+
+La liste contient les diagnostics remontés par les LSP et les linters.
+L’analyse de tous les fichiers du projet, même jamais ouverts, dépend du
+serveur ou du linter utilisé : Trouble ne lance pas cette analyse lui-même.
 
 ## Langages et LSP
 
@@ -100,8 +119,8 @@ fichier. L’événement `BufWritePost` lance ensuite
 `nvim-lint`. Les linters présents sur cette machine sont configurés dans
 `lua/config/lint.lua` : `clang-tidy` pour C/C++ et `cargo clippy` pour Rust.
 Le raccourci `<Espace>cl` permet aussi de relancer manuellement le lint.
-Fidget montre la progression LSP, notamment l’indexation et les vérifications
-effectuées par `rust-analyzer`.
+Noice affiche les notifications et la progression LSP, notamment l’indexation
+et les vérifications effectuées par `rust-analyzer`, sans second panneau Fidget.
 
 Blink propose automatiquement les éléments LSP, les mots des buffers, les
 chemins et les snippets pendant la saisie. `<C-Espace>` force son ouverture,

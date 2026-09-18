@@ -10,7 +10,8 @@ opt.ignorecase = true
 opt.smartcase = true
 opt.signcolumn = "yes"
 opt.updatetime = 250
-opt.timeoutlen = 300
+-- Laisser le temps de saisir les raccourcis à plusieurs touches (Espace b d).
+opt.timeoutlen = 1000
 opt.splitright = true
 opt.splitbelow = true
 opt.termguicolors = true
