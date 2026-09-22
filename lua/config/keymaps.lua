@@ -30,7 +30,18 @@ map("n", "<leader>ss", function()
     builtin.treesitter()
   end
 end, { desc = "Symboles du fichier" })
-map("n", "<leader>sr", builtin.live_grep, { desc = "Recherche ripgrep" })
+
+-- Panneau LazyVim avec des champs séparés pour la recherche, le remplacement,
+-- le filtre de fichiers et les options ripgrep.
+map({ "n", "x" }, "<leader>sr", function()
+  local extension = vim.bo.buftype == "" and vim.fn.expand("%:e")
+  require("grug-far").open({
+    transient = true,
+    prefills = {
+      filesFilter = extension and extension ~= "" and "*." .. extension or nil,
+    },
+  })
+end, { desc = "Rechercher et remplacer" })
 
 -- Buffers affichés dans la barre supérieure.
 map("n", "H", "<cmd>bprevious<cr>", { desc = "Buffer précédent" })

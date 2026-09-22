@@ -27,6 +27,10 @@
       "rev": "5be654f2232c10ddcad19c1607a67b6b4b78fc29",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
+    "grug-far.nvim": {
+      "rev": "11595bf747edc270bce2069d1020502ad4ae56cf",
+      "src": "https://github.com/MagicDuck/grug-far.nvim"
+    },
     "markdown-preview.nvim": {
       "rev": "9becceee5740b7db6914da87358a183ad11b2049",
       "src": "https://github.com/iamcco/markdown-preview.nvim",

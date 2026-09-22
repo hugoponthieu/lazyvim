@@ -28,7 +28,8 @@ Après une mise à jour de Treesitter, mettre aussi les parseurs à jour avec
 | Raccourci | Action |
 |---|---|
 | `<Espace>ff` | rechercher un fichier |
-| `<Espace>fg` | rechercher du texte avec ripgrep |
+| `<Espace>/` | rechercher du texte avec ripgrep |
+| `<Espace>sr` | panneau de recherche/remplacement avec filtre de fichiers |
 | `<Espace>fw` | rechercher le mot sous le curseur |
 | `<Espace>fb` | choisir un buffer ouvert |
 | `<Espace>fr` | ouvrir un fichier récent |
@@ -44,7 +45,6 @@ Après une mise à jour de Treesitter, mettre aussi les parseurs à jour avec
 | `<Espace>bo` | fermer tous les autres buffers et conserver le courant |
 | `<C-h/j/k/l>` | se déplacer entre les fenêtres |
 | `<Espace>ss` | symboles du fichier courant |
-| `<Espace>sr` | recherche de texte avec ripgrep |
 | `:` | palette de commandes centrée avec suggestions |
 | `]h` / `[h` | changement Git suivant / précédent |
 | `<Espace>ghp` | aperçu du changement Git courant |
@@ -64,6 +64,11 @@ Le curseur est animé par `smear-cursor.nvim`. La commande
 `:SmearCursorToggle` permet d’activer ou désactiver temporairement l’effet.
 Le défilement de la fenêtre est également animé par Snacks, notamment avec
 `<C-f>`, `<C-b>`, `<C-d>`, `<C-u>` et la molette.
+
+`<Espace>sr` ouvre le même panneau Grug Far que LazyVim. Il comporte des champs
+séparés `Search`, `Replace`, `Files Filter` et `Flags`. Le filtre est prérempli
+avec l'extension du fichier courant ; par exemple `*.lua`, `*.{ts,tsx}` ou
+`!dist/**` permettent de limiter les fichiers parcourus par ripgrep.
 
 Dans Telescope : `<C-n>` / `<C-p>` se déplacent, `<Entrée>` ouvre, `<Esc>`
 ferme. Dans l’explorateur, `<Entrée>` ou `l` ouvre un fichier ou un dossier et

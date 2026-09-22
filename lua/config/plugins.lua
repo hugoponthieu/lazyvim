@@ -27,6 +27,7 @@ vim.pack.add({
   { src = "https://github.com/nvim-telescope/telescope.nvim" },
   { src = "https://github.com/folke/trouble.nvim", version = vim.version.range("*") },
   { src = "https://github.com/folke/snacks.nvim" },
+  { src = "https://github.com/MagicDuck/grug-far.nvim" },
   { src = "https://github.com/stevearc/oil.nvim" },
   { src = "https://github.com/mason-org/mason.nvim" },
   { src = "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim" },
@@ -254,6 +255,9 @@ require("telescope").setup({
 
 -- Panneau des diagnostics, comme dans LazyVim.
 require("trouble").setup({})
+
+-- Panneau de recherche/remplacement multi-fichiers utilisé par LazyVim.
+require("grug-far").setup({ headerMaxWidth = 80 })
 
 require("snacks").setup({
   explorer = { enabled = true },
