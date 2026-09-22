@@ -36,16 +36,19 @@ Après une mise à jour de Treesitter, mettre aussi les parseurs à jour avec
 | `-` | ouvrir le dossier courant avec Oil |
 | `<C-s>` | mode normal, formatage, sauvegarde et lint |
 | `<Espace>cd` | afficher l’erreur sous le curseur |
+| `[e` / `]e` | erreur suivante / précédente dans le fichier courant |
 | `<Espace>xx` | afficher/masquer tous les diagnostics connus dans Trouble |
 | `<Espace>xX` | afficher/masquer les diagnostics du fichier courant dans Trouble |
 | `H` / `L` | buffer précédent / suivant |
 | `<Espace>bd` | fermer le buffer courant |
+| `<Espace>bo` | fermer tous les autres buffers et conserver le courant |
 | `<C-h/j/k/l>` | se déplacer entre les fenêtres |
 | `<Espace>ss` | symboles du fichier courant |
 | `<Espace>sr` | recherche de texte avec ripgrep |
 | `:` | palette de commandes centrée avec suggestions |
 | `]h` / `[h` | changement Git suivant / précédent |
 | `<Espace>ghp` | aperçu du changement Git courant |
+| `<Espace>gd` | aperçu du changement Git courant directement dans le fichier |
 | `<Espace>ghs` | placer le changement courant dans le stage |
 | `<Espace>ghr` | annuler le changement courant |
 | `<Espace>ghb` | auteur et commit de la ligne courante |

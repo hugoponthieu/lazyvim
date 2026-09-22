@@ -214,6 +214,7 @@ require("gitsigns").setup({
       gs.nav_hunk("prev")
     end, "Changement Git précédent")
     map("n", "<leader>ghp", gs.preview_hunk, "Aperçu du changement Git")
+    map("n", "<leader>gd", gs.preview_hunk_inline, "Aperçu du changement Git dans le fichier")
     map("n", "<leader>ghs", gs.stage_hunk, "Stage du changement Git")
     map("n", "<leader>ghr", gs.reset_hunk, "Annuler le changement Git")
     map("n", "<leader>ghb", function()

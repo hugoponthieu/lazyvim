@@ -8,7 +8,7 @@ local servers = {
   "jsonls",        -- vscode-json-language-server
   "taplo",         -- TOML
   "vue_ls",        -- Vue 3 / Nuxt 3
-
+  "protols",
   -- Décommenter une ligne après avoir installé le serveur correspondant :
   -- "pyright",                -- pyright-langserver
   -- "jdtls",                  -- Java
@@ -21,7 +21,7 @@ local servers = {
 -- Vue 3 / Nuxt 3 utilisent le mode hybride : vue_ls pour template/CSS et
 -- ts_ls pour JavaScript/TypeScript, y compris dans les fichiers .vue.
 local vue_language_server_path = vim.fn.stdpath("data")
-  .. "/mason/packages/vue-language-server/node_modules/@vue/language-server"
+    .. "/mason/packages/vue-language-server/node_modules/@vue/language-server"
 
 vim.lsp.config("ts_ls", {
   filetypes = {
@@ -47,6 +47,16 @@ vim.lsp.config("ts_ls", {
 -- charge (snippets, documentation, imports automatiques, etc.).
 vim.lsp.config("*", {
   capabilities = require("blink.cmp").get_lsp_capabilities(),
+})
+
+vim.lsp.config("rust_analyzer", {
+  settings = {
+    ["rust-analyzer"] = {
+      cargo = {
+        allFeatures = true,
+      },
+    },
+  },
 })
 
 vim.lsp.enable(servers)

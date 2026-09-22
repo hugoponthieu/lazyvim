@@ -38,6 +38,9 @@ map("n", "L", "<cmd>bnext<cr>", { desc = "Buffer suivant" })
 map("n", "<leader>bd", function()
   Snacks.bufdelete()
 end, { desc = "Fermer le buffer" })
+map("n", "<leader>bo", function()
+  Snacks.bufdelete.other()
+end, { desc = "Fermer les autres buffers" })
 
 -- Déplacement entre les fenêtres, y compris l'explorateur latéral.
 map("n", "<C-h>", "<C-w>h", { desc = "Fenêtre gauche" })
@@ -63,5 +66,12 @@ end, { desc = "Diagnostic sous le curseur" })
 map("n", "<leader>cp", "<Plug>MarkdownPreviewToggle", { desc = "Aperçu Markdown dans le navigateur" })
 
 -- Diagnostics de tous les fichiers connus ou du fichier courant.
+map("n", "[e", function()
+  vim.diagnostic.jump({ count = vim.v.count1, severity = vim.diagnostic.severity.ERROR, float = true })
+end, { desc = "Erreur suivante" })
+map("n", "]e", function()
+  vim.diagnostic.jump({ count = -vim.v.count1, severity = vim.diagnostic.severity.ERROR, float = true })
+end, { desc = "Erreur précédente" })
+
 map("n", "<leader>xx", builtin.diagnostics, { desc = "Diagnostics (Telescope)" })
 map("n", "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", { desc = "Diagnostics du fichier (Trouble)" })
