@@ -1,14 +1,17 @@
 -- nvim-lspconfig fournit les descriptions des serveurs. Mason installe leurs
 -- exécutables au premier démarrage et les ajoute au PATH de Neovim.
 local servers = {
+  "bashls",        -- Bash / shell
   "clangd",        -- C / C++
   "rust_analyzer", -- Rust
   "ts_ls",         -- typescript-language-server
   "lua_ls",        -- lua-language-server
   "jsonls",        -- vscode-json-language-server
+  "yamlls",        -- yaml-language-server
   "taplo",         -- TOML
   "vue_ls",        -- Vue 3 / Nuxt 3
   "protols",
+  "ruby_lsp",
   -- Décommenter une ligne après avoir installé le serveur correspondant :
   -- "pyright",                -- pyright-langserver
   -- "jdtls",                  -- Java

@@ -15,17 +15,17 @@ vim.api.nvim_create_autocmd("PackChanged", {
 
 vim.pack.add({
   { src = "https://github.com/nvim-lua/plenary.nvim" },
-  { src = "https://github.com/folke/tokyonight.nvim", version = vim.version.range("*") },
+  { src = "https://github.com/folke/tokyonight.nvim",                    version = vim.version.range("*") },
   { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
-  { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("*") },
+  { src = "https://github.com/saghen/blink.cmp",                         version = vim.version.range("*") },
   { src = "https://github.com/rafamadriz/friendly-snippets" },
   { src = "https://github.com/nvim-tree/nvim-web-devicons" },
   { src = "https://github.com/lewis6991/gitsigns.nvim" },
-  { src = "https://github.com/akinsho/bufferline.nvim", version = vim.version.range("*") },
+  { src = "https://github.com/akinsho/bufferline.nvim",                  version = vim.version.range("*") },
   { src = "https://github.com/MunifTanjim/nui.nvim" },
-  { src = "https://github.com/folke/noice.nvim", version = vim.version.range("*") },
+  { src = "https://github.com/folke/noice.nvim",                         version = vim.version.range("*") },
   { src = "https://github.com/nvim-telescope/telescope.nvim" },
-  { src = "https://github.com/folke/trouble.nvim", version = vim.version.range("*") },
+  { src = "https://github.com/folke/trouble.nvim",                       version = vim.version.range("*") },
   { src = "https://github.com/folke/snacks.nvim" },
   { src = "https://github.com/MagicDuck/grug-far.nvim" },
   { src = "https://github.com/stevearc/oil.nvim" },
@@ -33,7 +33,7 @@ vim.pack.add({
   { src = "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim" },
   { src = "https://github.com/neovim/nvim-lspconfig" },
   { src = "https://github.com/mfussenegger/nvim-lint" },
-  { src = "https://github.com/iamcco/markdown-preview.nvim", version = vim.version.range("*") },
+  { src = "https://github.com/iamcco/markdown-preview.nvim",             version = vim.version.range("*") },
   { src = "https://github.com/sphamba/smear-cursor.nvim" },
 })
 
@@ -42,13 +42,16 @@ vim.pack.add({
 require("mason").setup()
 require("mason-tool-installer").setup({
   ensure_installed = {
+    "bash-language-server",
     "clangd",
     "rust-analyzer",
     "typescript-language-server",
     "lua-language-server",
     "json-lsp",
+    "yaml-language-server",
     "taplo",
     "vue-language-server",
+    "ruby-lsp",
   },
   run_on_start = true,
 })
@@ -117,6 +120,7 @@ local parsers = {
   "vim",
   "vimdoc",
   "yaml",
+  "ruby",
 }
 
 -- install() est asynchrone et ne retélécharge pas les parseurs déjà présents.
@@ -147,6 +151,7 @@ vim.api.nvim_create_autocmd("FileType", {
     "vim",
     "help",
     "yaml",
+    "ruby",
   },
   callback = function()
     pcall(vim.treesitter.start)
