@@ -94,8 +94,8 @@ Deux éléments sont distincts :
 2. le serveur lui-même doit être installé sur le système et présent dans
    `$PATH`.
 
-`clangd` et `rust-analyzer`, détectés sur cette machine, sont activés dans
-`lua/config/lsp.lua`. Pour ajouter Python, par exemple :
+Les serveurs configurés, dont `clangd`, `rust-analyzer` et `dockerls`, sont
+activés dans `lua/config/lsp.lua`. Pour ajouter Python, par exemple :
 
 1. installer `pyright` afin que `pyright-langserver` soit dans `$PATH` ;
 2. décommenter `"pyright"` dans la table `servers` ;
@@ -120,12 +120,20 @@ fichier `.vue`, `:LspInfo` doit afficher les deux clients. Pour Nuxt, exécuter
 la préparation du projet après l’installation de ses dépendances afin de
 générer `.nuxt/tsconfig.json` : `npx nuxt prepare`.
 
+### Dockerfile
+
+Les fichiers `Dockerfile` utilisent le parseur Treesitter `dockerfile`, le
+serveur `dockerls` pour la complétion et les diagnostics, ainsi que `hadolint`
+à chaque sauvegarde. Mason installe automatiquement les deux exécutables au
+premier démarrage.
+
 ## Lint à la sauvegarde
 
 `<C-s>` quitte le mode insertion, formate avec le LSP puis sauvegarde le
 fichier. L’événement `BufWritePost` lance ensuite
 `nvim-lint`. Les linters présents sur cette machine sont configurés dans
-`lua/config/lint.lua` : `clang-tidy` pour C/C++ et `cargo clippy` pour Rust.
+`lua/config/lint.lua` : `clang-tidy` pour C/C++, `cargo clippy` pour Rust et
+`hadolint` pour les Dockerfiles.
 Le raccourci `<Espace>cl` permet aussi de relancer manuellement le lint.
 Noice affiche les notifications et la progression LSP, notamment l’indexation
 et les vérifications effectuées par `rust-analyzer`, sans second panneau Fidget.

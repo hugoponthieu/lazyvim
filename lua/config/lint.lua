@@ -5,6 +5,7 @@ local lint = require("lint")
 lint.linters_by_ft = {
   c = { "clangtidy" },
   cpp = { "clangtidy" },
+  dockerfile = { "hadolint" },
   rust = { "clippy" },
 
   -- Exemples à décommenter après installation de l'exécutable :

@@ -3,6 +3,7 @@
 local servers = {
   "bashls",        -- Bash / shell
   "clangd",        -- C / C++
+  "dockerls",      -- Dockerfile
   "rust_analyzer", -- Rust
   "ts_ls",         -- typescript-language-server
   "lua_ls",        -- lua-language-server
